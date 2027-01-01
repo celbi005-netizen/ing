@@ -9,14 +9,14 @@
   <title>100 Bölüm İngilizce Podcast (A1–B2)</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #1a2333;
-      --text: #eef2f7;
-      --muted: #9aa7bd;
-      --accent: #4f8cff;
-      --accent-2: #22c55e;
-      --border: #263246;
+      --bg: #090d14;
+      --card: #111827;
+      --card-2: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --border: #273244;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -24,122 +24,79 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 110px;
+      padding-bottom: 112px;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 13, 20, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
     }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    h1 { font-size: 17px; margin: 0; flex: 1; }
+    h1 { font-size: 16px; margin: 0; flex: 1; min-width: 180px; }
     select, input, button {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; font-size: 13px;
     }
     button { cursor: pointer; font-weight: 600; }
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.success { background: var(--accent-2); border-color: var(--accent-2); color: #06130b; }
-    main { max-width: 780px; margin: 0 auto; padding: 14px 16px; }
-    .banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+    button.success { background: var(--accent-2); border-color: var(--accent-2); color: #052e16; }
+    main { max-width: 820px; margin: 0 auto; padding: 14px 16px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
     }
-    .progress-wrap {
-      height: 8px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 12px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.25s ease;
-    }
+    .progress-wrap { height: 7px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s; }
     .line {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 10px;
     }
     .line.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .speaker { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-    .en { font-size: 17px; line-height: 1.65; }
-    .word {
-      display: inline-block;
-      padding: 1px 3px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .word:hover, .word.selected { background: rgba(79, 140, 255, 0.25); }
+    .speaker { font-size: 12px; font-weight: 700; color: #60a5fa; margin-bottom: 6px; }
+    .en { font-size: 17px; line-height: 1.7; }
+    .word { display: inline-block; padding: 1px 3px; border-radius: 6px; cursor: pointer; }
+    .word.selected { background: rgba(59, 130, 246, 0.28); }
     .tr { margin-top: 8px; font-size: 14px; color: var(--muted); }
     .tr.hidden { display: none; }
     .popover {
-      position: fixed;
-      z-index: 50;
-      max-width: 310px;
-      background: #1d293d;
-      color: var(--text);
-      border: 1px solid #4f8cff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-      font-size: 13px;
-      line-height: 1.45;
+      position: fixed; z-index: 60; max-width: 320px;
+      background: #0f172a; border: 1px solid #60a5fa; border-radius: 14px;
+      padding: 11px 13px; box-shadow: 0 16px 36px rgba(0,0,0,0.55); font-size: 13px; line-height: 1.45;
     }
-    .popover .meta { color: #93c5fd; font-size: 12px; margin-top: 4px; }
+    .popover .meta { color: #93c5fd; font-size: 12px; margin-top: 5px; }
     .player {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 30;
-      background: rgba(19, 26, 38, 0.96);
-      backdrop-filter: blur(12px);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: rgba(17, 24, 39, 0.96); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; gap: 8px; align-items: center; justify-content: space-between;
     }
     .small { font-size: 12px; color: var(--muted); }
+    .key-box { margin-top: 10px; display: none; gap: 8px; }
+    .key-box.open { display: flex; }
   </style>
 </head>
 <body>
   <header>
     <div class="row">
-      <h1>100 Bölüm İngilizce Podcast</h1>
-      <select id="levelFilter" aria-label="Seviye">
-        <option value="ALL">Tümü (A1–B2)</option>
-        <option value="A1">A1</option>
-        <option value="A2">A2</option>
-        <option value="B1">B1</option>
-        <option value="B2">B2</option>
-      </select>
-      <select id="episodeSelect" aria-label="Bölüm"></select>
+      <h1>100 Bölüm Podcast</h1>
+      <button id="keyToggleBtn">API Anahtarı</button>
+      <select id="levelFilter"><option value="ALL">Tümü</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option></select>
+      <select id="episodeSelect"></select>
+    </div>
+    <div class="key-box" id="keyBox">
+      <input id="apiKeyInput" type="password" placeholder="Gemini API anahtarı (cihazda saklanır)" style="flex:1;" />
+      <button class="primary" id="saveKeyBtn">Kaydet</button>
     </div>
   </header>
 
   <main>
-    <div class="banner">
+    <div class="panel">
       <div class="row" style="justify-content: space-between;">
         <div>
           <strong id="epTitle">Bölüm 1: Kahve Siparişi</strong>
-          <div class="small" id="epStatus">0 / 100 cümle hazır</div>
+          <div class="small" id="epStatus">Hazırlanıyor...</div>
         </div>
         <div class="row">
           <button id="toggleTrBtn">TR Gizle</button>
@@ -147,7 +104,7 @@
         </div>
       </div>
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="small">Kelimelere dokununca cümleyi kapatmadan Türkçe anlam ve ek/gramer notu açılır.</div>
+      <div class="small" id="infoNote">API anahtarı girilirse Gemini ile doğal ses ve bölüme özgü 100 cümle üretilir; anahtar yoksa tarayıcı yedeği çalışır.</div>
     </div>
     <div id="linesContainer"></div>
   </main>
@@ -158,271 +115,226 @@
     <div class="row">
       <button class="primary" id="playBtn">Oynat</button>
       <button id="stopBtn">Durdur</button>
-      <select id="rateSelect" aria-label="Hız">
-        <option value="0.85">0.85x</option>
-        <option value="1" selected>1.0x</option>
-        <option value="1.15">1.15x</option>
-      </select>
+      <select id="rateSelect"><option value="0.85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option></select>
     </div>
     <div class="small" id="nowPlaying">Hazır</div>
   </div>
 
   <script>
     const TOPICS = [
-      "Kahve Siparişi", "Arkadaş Sohbeti", "Market Alışverişi", "Restoran Rezervasyonu", "Havaalanı Check-in",
-      "Otel Girişi", "Doktor Randevusu", "Eczane", "Taksi ve Yol Tarifi", "Metro Bileti",
-      "Banka Hesabı", "Kargo Gönderimi", "Berber / Kuaför", "Spor Salonu", "Ev Kiralama",
-      "İnternet Bağlantısı", "Telefon Tamiri", "İş Görüşmesi", "Ofis Toplantısı", "Sunum Hazırlığı",
-      "Sinema Bileti", "Müze Gezisi", "Parkta Yürüyüş", "Hava Durumu", "Doğum Günü Planı",
-      "Hafta Sonu Gezisi", "Komşuyla Tanışma", "Gürültü Şikayeti", "İade ve Değişim", "Kıyafet Seçimi",
-      "Ayakkabı Mağazası", "Kitapçı", "Çiçekçi", "Fırın ve Kahvaltı", "Sokak Lezzetleri",
-      "Alerji ve Menü", "Hesap Paylaşımı", "Bahşiş Kültürü", "Araç Kiralama", "Benzinlik",
-      "Trafik Cezası", "Polis Karakolu", "Kayıp Eşya", "Sigorta", "Vergi Danışmanı",
-      "Dişçi", "Gözlükçü", "Veteriner", "Evcil Hayvan Bakımı", "Bahçe İşleri"
+      ["Kahve Siparişi", "ordering coffee at a cafe"],
+      ["Arkadaş Sohbeti", "catching up with an old friend"],
+      ["Market Alışverişi", "grocery shopping on a budget"],
+      ["Restoran Rezervasyonu", "booking a table and handling allergies"],
+      ["Havaalanı Check-in", "airport check-in and baggage delay"]
     ];
-
-    const LEVELS = ["A1", "A2", "B1", "B2"];
     const EPISODES = Array.from({ length: 100 }, (_, i) => {
-      const id = i + 1;
-      const level = LEVELS[Math.floor(i / 25)];
-      const topic = TOPICS[i % TOPICS.length] + (i >= TOPICS.length ? ` (Senaryo ${Math.floor(i / TOPICS.length) + 1})` : "");
-      return { id, level, title: `Bölüm ${id}: ${topic}`, topic };
+      const level = ["A1", "A2", "B1", "B2"][Math.floor(i / 25)];
+      const [trName, enContext] = TOPICS[i % TOPICS.length];
+      const suffix = i >= TOPICS.length ? ` ${Math.floor(i / TOPICS.length) + 1}` : "";
+      return { id: i + 1, level, title: `Bölüm ${i + 1}: ${trName}${suffix}`, enContext: `${enContext} (part ${Math.floor(i / TOPICS.length) + 1})` };
     });
 
-    const DICT = {
-      "i": ["ben", "1. tekil şahıs özne"],
-      "want": ["istemek", "fiil (yalın)"],
-      "to": ["-mek/-mak / -e/-a", "mastar eki veya yönelme"],
-      "order": ["sipariş vermek", "fiil"],
-      "coffee": ["kahve", "isim"],
-      "start": ["başlamak", "fiil"],
-      "talking": ["konuşmak / konuşarak", "-ing: fiili isimleştirir veya süreklilik katar"],
-      "about": ["hakkında", "edat"],
-      "today": ["bugün", "zaman zarfı"],
-      "can": ["-ebilmek", "kip fiili"],
-      "you": ["sen / siz", "özne veya nesne"],
-      "help": ["yardım etmek", "fiil"],
-      "me": ["beni / bana", "nesne zamiri"],
-      "with": ["ile", "edat"],
-      "this": ["bu", "işaret sıfatı"],
-      "we": ["biz", "özne"],
-      "need": ["ihtiyaç duymak", "fiil"],
-      "more": ["daha fazla", "miktar belirteci"],
-      "time": ["zaman", "isim"],
-      "is": ["dir / -dır", "to be (şimdiki zaman)"],
-      "ready": ["hazır", "sıfat"],
-      "for": ["için", "edat"],
-      "checking": ["kontrol etmek", "-ing: -mek/-mak / şimdiki zaman"],
-      "in": ["içinde / -de", "edat"],
-      "please": ["lütfen", "nezaket ifadesi"],
-      "working": ["çalışmak", "-ing: -mek/-mak veya -yor"],
-      "late": ["geç", "zarf/sıfat"],
-      "going": ["gitmek", "-ing: plan/gelecek veya -yor"],
-      "home": ["ev / eve", "isim/zarf"]
-    };
+    const KEY_STORAGE = "gemini_api_key_v1";
+    const DATA_STORAGE = "en_podcast_v2_data";
+    let apiKey = localStorage.getItem(KEY_STORAGE) || "";
+    let dataStore = JSON.parse(localStorage.getItem(DATA_STORAGE) || "{}");
+    const audioCache = new Map();
 
-    const STORAGE_KEY = "en_podcast_100_v1";
-    let store = {};
-    try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+    let currentEpId = 1, showTr = true, isPlaying = false, stopFlag = false, activeIdx = -1, selectedWordEl = null;
 
-    let currentEpId = 1;
-    let showTr = true;
-    let isPlaying = false;
-    let stopFlag = false;
-    let activeLineIdx = -1;
+    const el = id => document.getElementById(id);
+    const saveData = () => localStorage.setItem(DATA_STORAGE, JSON.stringify(dataStore));
 
-    const levelFilter = document.getElementById("levelFilter");
-    const episodeSelect = document.getElementById("episodeSelect");
-    const epTitle = document.getElementById("epTitle");
-    const epStatus = document.getElementById("epStatus");
-    const progressBar = document.getElementById("progressBar");
-    const linesContainer = document.getElementById("linesContainer");
-    const popover = document.getElementById("popover");
-    const playBtn = document.getElementById("playBtn");
-    const stopBtn = document.getElementById("stopBtn");
-    const toggleTrBtn = document.getElementById("toggleTrBtn");
-    const gen100Btn = document.getElementById("gen100Btn");
-    const rateSelect = document.getElementById("rateSelect");
-    const nowPlaying = document.getElementById("nowPlaying");
-
-    function saveStore() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
+    function initSelects() {
+      const lvl = el("levelFilter").value;
+      const list = EPISODES.filter(e => lvl === "ALL" || e.level === lvl);
+      el("episodeSelect").innerHTML = list.map(e => `<option value="${e.id}">${e.level} · ${e.title}</option>`).join("");
+      if (!list.some(e => e.id === currentEpId) && list.length) currentEpId = list[0].id;
+      el("episodeSelect").value = String(currentEpId);
     }
 
-    function populateEpisodes() {
-      const lvl = levelFilter.value;
-      const filtered = EPISODES.filter(e => lvl === "ALL" || e.level === lvl);
-      episodeSelect.innerHTML = filtered.map(e =>
-        `<option value="${e.id}">${e.level} · ${e.title}</option>`
-      ).join("");
-      if (!filtered.some(e => e.id === currentEpId) && filtered.length) {
-        currentEpId = filtered[0].id;
-      }
-      episodeSelect.value = String(currentEpId);
-    }
-
-    function buildStarterLines(ep) {
+    function starterLines(ep) {
       return [
-        { speaker: "A", en: `I want to order about ${ep.topic.toLowerCase()} today.`, tr: `Bugün ${ep.topic.toLowerCase()} hakkında sipariş vermek istiyorum.` },
-        { speaker: "B", en: "Can you help me with starting this?", tr: "Buna başlamakta bana yardım edebilir misin?" },
-        { speaker: "A", en: "We need more time for checking in.", tr: "Giriş işlemleri için daha fazla zamana ihtiyacımız var." },
-        { speaker: "B", en: "I am working late and going home soon.", tr: "Geç saate kadar çalışıyorum ve yakında eve gidiyorum." }
+        { speaker: "A", en: "Hi, could I start with an oat latte, please?", tr: "Selam, yulaflı latte ile başlayabilir miyim lütfen?" },
+        { speaker: "B", en: "Sure. Do you want drinking it here or taking it to go?", tr: "Tabii. Burada içmek mi istersin yoksa paket mi yapalım?" },
+        { speaker: "A", en: "I'd love sitting by the window while checking my messages.", tr: "Mesajlarımı kontrol ederken cam kenarında oturmak isterim." }
       ];
     }
 
-    function generate100Lines(ep) {
-      const templates = [
-        ["I want to start talking about {t} today.", "Bugün {t} hakkında konuşmaya başlamak istiyorum."],
-        ["Can you help me with checking {t}?", "{t} konusunu kontrol etmeme yardım edebilir misin?"],
-        ["We need more time before making a decision.", "Karar vermeden önce daha fazla zamana ihtiyacımız var."],
-        ["Listening carefully saves us from mistakes.", "Dikkatli dinlemek bizi hatalardan kurtarır."],
-        ["I am planning to finish this before going home.", "Eve gitmeden önce bunu bitirmeyi planlıyorum."],
-        ["Is everything ready for our next step?", "Bir sonraki adımımız için her şey hazır mı?"],
-        ["Thank you for explaining that so clearly.", "Bunu bu kadar net açıkladığın için teşekkürler."]
-      ];
-      const lines = [];
-      for (let i = 0; i < 100; i++) {
-        const [enTpl, trTpl] = templates[i % templates.length];
-        const speaker = i % 2 === 0 ? "A" : "B";
-        const t = ep.topic.toLowerCase();
-        lines.push({
-          speaker,
-          en: `${i + 1}. ` + enTpl.replace("{t}", t),
-          tr: `${i + 1}. ` + trTpl.replace("{t}", t)
+    async function generate100WithGemini(ep) {
+      if (!apiKey) throw new Error("API anahtarı yok");
+      const allLines = [];
+      for (let part = 0; part < 4; part++) {
+        const prompt = `Create 25 natural English-Turkish podcast dialogue lines for ${ep.level} learners about "${ep.enContext}", part ${part + 1} of 4 (lines ${part * 25 + 1} to ${part * 25 + 25}). Include natural -ing gerunds, contractions, and everyday phrasal verbs. Return ONLY a JSON array of objects with keys: speaker ("A" or "B"), en, tr.`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+        const parsed = JSON.parse(rawText);
+        if (Array.isArray(parsed)) allLines.push(...parsed);
+        dataStore[ep.id] = allLines.slice(0, 100);
+        saveData();
+        render();
       }
-      return lines;
+      return dataStore[ep.id];
     }
 
-    function analyzeWord(raw) {
-      const clean = raw.toLowerCase().replace(/[^a-z']/g, "");
-      if (DICT[clean]) return { word: raw, tr: DICT[clean][0], note: DICT[clean][1] };
-      if (clean.endsWith("ing") && clean.length > 4) {
-        return { word: raw, tr: clean.slice(0, -3) + " (fiil/-ing)", note: "-ing eki: fiili -mek/-mak ismine çevirir veya süregelen anlam katar." };
-      }
-      if (clean.endsWith("ed") && clean.length > 3) {
-        return { word: raw, tr: clean + " (geçmiş/sıfat)", note: "-ed eki: geçmiş zaman veya -miş/-ılmış sıfat anlamı verir." };
-      }
-      if (clean.endsWith("s") && clean.length > 2) {
-        return { word: raw, tr: clean + " (çoğul / 3. tekil)", note: "-s eki: isimlerde çoğul, geniş zamanda he/she/it fiilinde ek." };
-      }
-      return { word: raw, tr: "Bağlama göre anlam", note: "Cümledeki konumuna göre isim, fiil veya sıfat olabilir." };
+    function fallback100(ep) {
+      const bank = [
+        ["A", "I was thinking about ordering a double espresso today.", "Bugün çift shot espresso sipariş etmeyi düşünüyordum."],
+        ["B", "Going with a medium size usually works best here.", "Burada genellikle orta boy tercih etmek en iyisi oluyor."],
+        ["A", "Could you explain what makes this roast different?", "Bu kavurmayı farklı kılan şeyin ne olduğunu açıklayabilir misin?"],
+        ["B", "We finished grinding the beans five minutes ago.", "Çekirdekleri beş dakika önce öğütmeyi bitirdik."],
+        ["A", "Keeping the receipt helps with tracking expenses.", "Fişi saklamak harcamaları takip etmeye yardımcı olur."]
+      ];
+      return Array.from({ length: 100 }, (_, i) => {
+        const [speaker, en, tr] = bank[i % bank.length];
+        return { speaker, en: `${i + 1}. ${en}`, tr: `${i + 1}. ${tr}` };
+      });
     }
 
-    function renderEpisode() {
-      const ep = EPISODES.find(e => e.id === currentEpId) || EPISODES[0];
-      if (!store[ep.id]) store[ep.id] = buildStarterLines(ep);
-      const lines = store[ep.id];
-
-      epTitle.textContent = `${ep.level} · ${ep.title}`;
-      epStatus.textContent = `${lines.length} / 100 cümle hazır`;
-      progressBar.style.width = `${Math.min(100, lines.length)}%`;
-
-      linesContainer.innerHTML = lines.map((line, idx) => {
-        const wordsHtml = line.en.split(/\s+/).map(w =>
-          `<span class="word" data-w="${encodeURIComponent(w)}">${w}</span>`
-        ).join(" ");
-        return `
-          <div class="line ${idx === activeLineIdx ? "active" : ""}" data-idx="${idx}">
-            <div class="speaker">Konuşmacı ${line.speaker}</div>
-            <div class="en">${wordsHtml}</div>
-            <div class="tr ${showTr ? "" : "hidden"}">${line.tr}</div>
-          </div>
-        `;
-      }).join("");
+    function grammarNote(word) {
+      const w = word.toLowerCase().replace(/[^a-z']/g, "");
+      if (w.endsWith("'d")) return "Kısaltma: would veya had anlamına gelir.";
+      if (w.endsWith("'ll")) return "Kısaltma: gelecek zaman (will) bildirir.";
+      if (w.endsWith("n't")) return "Olumsuzluk eki (not).";
+      if (w.endsWith("ing") && w.length > 4) return "-ing eki: bağlama göre fiili '-mek/-mak' (isim-fiil) yapar veya '-yor' anlamı katar.";
+      if (w.endsWith("ed") && w.length > 3) return "-ed eki: geçmiş zaman veya '-miş/-ılmış' sıfat anlamı verir.";
+      if (w.endsWith("s") && w.length > 2) return "-s eki: isimlerde çoğul, geniş zamanda he/she/it fiilinde ek.";
+      return "Cümledeki konumuna göre temel kelime.";
     }
 
-    function speak(text, lang) {
-      return new Promise(resolve => {
-        if (!("speechSynthesis" in window)) return resolve();
+    async function explainWordWithGemini(word, sentence) {
+      const note = grammarNote(word);
+      if (!apiKey) return { tr: "API anahtarı girin", note };
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: `In the sentence "${sentence}", give a concise Turkish meaning and 1-sentence suffix/grammar role for the word "${word}". JSON: {"tr":"...","note":"..."}` }] }], generationConfig: { responseMimeType: "application/json" } })
+      });
+      if (!res.ok) return { tr: "Anlam alınamadı", note };
+      const json = await res.json();
+      try { return JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || "{}"); } catch { return { tr: "Anlam alınamadı", note }; }
+    }
+
+    async function speakGemini(text, lang) {
+      const cacheKey = `${lang}:${text}`;
+      if (audioCache.has(cacheKey)) {
+        const audio = new Audio(audioCache.get(cacheKey));
+        audio.playbackRate = parseFloat(el("rateSelect").value || "1");
+        await new Promise(r => { audio.onended = r; audio.onerror = r; audio.play().catch(r); });
+        return;
+      }
+      if (apiKey) {
+        try {
+          const voiceName = lang.startsWith("tr") ? "Aoede" : "Kore";
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text }] }],
+              generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } }
+            })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const part = json.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+            if (part) {
+              const url = `data:${part.inlineData.mimeType || "audio/wav"};base64,${part.inlineData.data}`;
+              audioCache.set(cacheKey, url);
+              const audio = new Audio(url);
+              audio.playbackRate = parseFloat(el("rateSelect").value || "1");
+              await new Promise(r => { audio.onended = r; audio.onerror = r; audio.play().catch(r); });
+              return;
+            }
+          }
+        } catch {}
+      }
+      await new Promise(r => {
+        if (!("speechSynthesis" in window)) return r();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = lang;
-        u.rate = parseFloat(rateSelect.value || "1");
-        u.onend = resolve;
-        u.onerror = resolve;
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
+        u.rate = parseFloat(el("rateSelect").value || "1");
+        u.onend = r; u.onerror = r;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
       });
+    }
+
+    function render() {
+      const ep = EPISODES.find(e => e.id === currentEpId) || EPISODES[0];
+      if (!dataStore[ep.id]) dataStore[ep.id] = starterLines(ep);
+      const lines = dataStore[ep.id];
+      el("epTitle").textContent = `${ep.level} · ${ep.title}`;
+      el("epStatus").textContent = `${lines.length} / 100 cümle hazır`;
+      el("progressBar").style.width = `${Math.min(100, lines.length)}%`;
+      el("linesContainer").innerHTML = lines.map((line, idx) => {
+        const words = line.en.split(/\s+/).map(w => `<span class="word" data-w="${encodeURIComponent(w)}">${w}</span>`).join(" ");
+        return `<div class="line ${idx === activeIdx ? "active" : ""}" data-idx="${idx}"><div class="speaker">Konuşmacı ${line.speaker}</div><div class="en">${words}</div><div class="tr ${showTr ? "" : "hidden"}">${line.tr}</div></div>`;
+      }).join("");
     }
 
     async function playLoop() {
       if (isPlaying) return;
-      isPlaying = true;
-      stopFlag = false;
-      playBtn.textContent = "Çalıyor...";
-      const lines = store[currentEpId] || [];
-      const startIdx = Math.max(0, activeLineIdx);
-
-      for (let i = startIdx; i < lines.length; i++) {
+      isPlaying = true; stopFlag = false; el("playBtn").textContent = "Çalıyor...";
+      const lines = dataStore[currentEpId] || [];
+      for (let i = Math.max(0, activeIdx); i < lines.length; i++) {
         if (stopFlag) break;
-        activeLineIdx = i;
-        renderEpisode();
-        const el = linesContainer.querySelector(`[data-idx="${i}"]`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-
-        nowPlaying.textContent = `EN ${i + 1}/${lines.length}`;
-        await speak(lines[i].en.replace(/^\d+\.\s*/, ""), "en-US");
+        activeIdx = i; render();
+        el("nowPlaying").textContent = `EN ${i + 1}/${lines.length}`;
+        await speakGemini(lines[i].en.replace(/^\d+\.\s*/, ""), "en-US");
         if (stopFlag) break;
-
         await new Promise(r => setTimeout(r, 350));
-        if (stopFlag) break;
-
-        nowPlaying.textContent = `TR ${i + 1}/${lines.length}`;
-        await speak(lines[i].tr.replace(/^\d+\.\s*/, ""), "tr-TR");
+        el("nowPlaying").textContent = `TR ${i + 1}/${lines.length}`;
+        await speakGemini(lines[i].tr.replace(/^\d+\.\s*/, ""), "tr-TR");
       }
-
-      isPlaying = false;
-      playBtn.textContent = "Oynat";
-      nowPlaying.textContent = stopFlag ? "Durduruldu" : "Tamamlandı";
+      isPlaying = false; el("playBtn").textContent = "Oynat"; el("nowPlaying").textContent = stopFlag ? "Durduruldu" : "Bitti";
     }
 
-    linesContainer.addEventListener("click", e => {
+    el("keyToggleBtn").onclick = () => el("keyBox").classList.toggle("open");
+    el("saveKeyBtn").onclick = () => { apiKey = el("apiKeyInput").value.trim(); localStorage.setItem(KEY_STORAGE, apiKey); el("keyBox").classList.remove("open"); el("infoNote").textContent = apiKey ? "Gemini API anahtarı kaydedildi." : "API anahtarı temizlendi."; };
+    el("levelFilter").onchange = () => { initSelects(); activeIdx = -1; render(); };
+    el("episodeSelect").onchange = () => { currentEpId = Number(el("episodeSelect").value); activeIdx = -1; render(); };
+    el("toggleTrBtn").onclick = () => { showTr = !showTr; el("toggleTrBtn").textContent = showTr ? "TR Gizle" : "TR Göster"; render(); };
+    el("gen100Btn").onclick = async () => {
+      const ep = EPISODES.find(e => e.id === currentEpId) || EPISODES[0];
+      el("gen100Btn").textContent = "Üretiliyor...";
+      try { await generate100WithGemini(ep); el("infoNote").textContent = "Gemini ile 100 cümle üretildi."; }
+      catch { dataStore[ep.id] = fallback100(ep); saveData(); el("infoNote").textContent = "API anahtarı olmadan yedek 100 cümle yüklendi."; }
+      activeIdx = 0; render(); el("gen100Btn").textContent = "100 Cümle Üret";
+    };
+    el("playBtn").onclick = playLoop;
+    el("stopBtn").onclick = () => { stopFlag = true; isPlaying = false; speechSynthesis?.cancel?.(); el("playBtn").textContent = "Oynat"; el("nowPlaying").textContent = "Durduruldu"; };
+
+    el("linesContainer").addEventListener("click", async e => {
       const wEl = e.target.closest(".word");
       if (!wEl) return;
+      if (selectedWordEl) selectedWordEl.classList.remove("selected");
+      wEl.classList.add("selected"); selectedWordEl = wEl;
       const word = decodeURIComponent(wEl.dataset.w || "");
-      const info = analyzeWord(word);
+      const lineEl = wEl.closest(".line");
+      const sentence = dataStore[currentEpId]?.[Number(lineEl?.dataset.idx || 0)]?.en || "";
+      const pop = el("popover");
       const rect = wEl.getBoundingClientRect();
-
-      popover.innerHTML = `<strong>${info.word}</strong> → ${info.tr}<div class="meta">${info.note}</div>`;
-      popover.style.display = "block";
-      const top = Math.max(12, rect.top - popover.offsetHeight - 10);
-      const left = Math.min(window.innerWidth - popover.offsetWidth - 12, Math.max(12, rect.left));
-      popover.style.top = `${top}px`;
-      popover.style.left = `${left}px`;
-      speak(word.replace(/[^a-zA-Z']/g, ""), "en-US");
+      pop.innerHTML = `<strong>${word}</strong> → Yükleniyor...`;
+      pop.style.display = "block";
+      pop.style.top = `${Math.max(12, rect.top - 92)}px`;
+      pop.style.left = `${Math.min(window.innerWidth - 332, Math.max(12, rect.left))}px`;
+      const info = await explainWordWithGemini(word, sentence);
+      pop.innerHTML = `<strong>${word}</strong> → ${info.tr || ""}<div class="meta">${info.note || grammarNote(word)}</div>`;
+      speakGemini(word.replace(/[^a-zA-Z']/g, ""), "en-US");
     });
 
-    document.addEventListener("click", e => {
-      if (!e.target.closest(".word") && !e.target.closest("#popover")) {
-        popover.style.display = "none";
-      }
-    });
+    document.addEventListener("click", e => { if (!e.target.closest(".word") && !e.target.closest("#popover")) el("popover").style.display = "none"; });
 
-    levelFilter.addEventListener("change", () => { populateEpisodes(); activeLineIdx = -1; renderEpisode(); });
-    episodeSelect.addEventListener("change", () => { currentEpId = Number(episodeSelect.value); activeLineIdx = -1; renderEpisode(); });
-    toggleTrBtn.addEventListener("click", () => {
-      showTr = !showTr;
-      toggleTrBtn.textContent = showTr ? "TR Gizle" : "TR Göster";
-      renderEpisode();
-    });
-    gen100Btn.addEventListener("click", () => {
-      const ep = EPISODES.find(e => e.id === currentEpId) || EPISODES[0];
-      store[ep.id] = generate100Lines(ep);
-      saveStore();
-      activeLineIdx = 0;
-      renderEpisode();
-    });
-    playBtn.addEventListener("click", playLoop);
-    stopBtn.addEventListener("click", () => {
-      stopFlag = true;
-      isPlaying = false;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      playBtn.textContent = "Oynat";
-      nowPlaying.textContent = "Durduruldu";
-    });
-
-    populateEpisodes();
-    renderEpisode();
+    el("apiKeyInput").value = apiKey;
+    initSelects();
+    render();
   </script>
 </body>
 </html>
